@@ -1,6 +1,6 @@
 # McClipFace
 
-McClipFace is a free shopping helper for Claude, operated by GetClippy LLC. It checks prices, price history, deals and coupon codes, and finds product ideas. This plugin bundles the McClipFace skill 6.0.0 with a connection to the public McClipFace MCP server at https://mcclipface.com/mcp. There is no account, no API key, and no payment.
+McClipFace is a free shopping helper for Claude, operated by GetClippy LLC. It checks prices, price history, deals and coupon codes, and finds product ideas. This plugin bundles the McClipFace skill 6.0.4 with a connection to the public McClipFace MCP server at https://mcclipface.com/mcp. There is no account, no API key, and no payment.
 
 ## Use it
 
