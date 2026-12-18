@@ -1,7 +1,7 @@
 {
   "name": "mcclipface",
   "displayName": "McClipFace",
-  "version": "6.0.4",
+  "version": "6.0.5",
   "description": "Free price, price history, deals and coupon lookup for Claude, plus product ideas. Connects to the public McClipFace MCP server, with no account or payments, and includes the McClipFace 6.0 skill. Affiliate commissions are disclosed; results are never ranked by commission, and there are no paid placements.",
   "author": {
     "name": "GetClippy LLC / Matt Lucero",

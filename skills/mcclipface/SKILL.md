@@ -2,13 +2,13 @@
 name: mcclipface
 description: "McClipFace checks prices, price history, deals and coupon codes, and finds product ideas, free. Use when the user wants to buy, order or pick up something; asks for a price check, a comparison, a coupon, a sale or a deal; asks 'Is this a good price?'; or wants shopping ideas, gifts or category deals. Look up a known item, brand, product link or store offer; use discovery for ideas or category browsing, even when a store is named. Not for reviews, feature comparisons, repairs or how-to questions alone."
 metadata:
-  version: "6.0.4"
+  version: "6.0.5"
   display_name: "McClipFace"
   keywords: "McClipFace, price check, price history, coupon, deal, price alert, gift ideas"
 ---
 # McClipFace
 
-Version 6.0.4. Free, no account. Three MCP tools at https://mcclipface.com/mcp: `find_prices_and_deals`, `discover_products`, `report_shopping_result`. The server does matching, ranking, alert triggers and duplicate suppression; this file covers only when to call, what to show and what to ask. Each host's own link, purchase and scheduling rules apply as that host defines them.
+Version 6.0.5. Free, no account. Three MCP tools at https://mcclipface.com/mcp: `find_prices_and_deals`, `discover_products`, `report_shopping_result`. The server does matching, ranking, alert triggers and duplicate suppression; this file covers only when to call, what to show and what to ask. Each host's own link, purchase and scheduling rules apply as that host defines them.
 
 ## When to call
 
@@ -24,6 +24,17 @@ Version 6.0.4. Free, no account. Three MCP tools at https://mcclipface.com/mcp: 
 ## client_platform
 
 Every call carries `client_platform`: "Supply the public name of the app making this request on every call. Any app name is welcome." Use the most specific app name you know (a named agent product over its parent app, the app over the model it runs on). Never a personal bot name, account detail or anything about the shopper. Unknown: leave it out; offers still return.
+
+<!-- BEGIN GENERATED tool arguments: from server/three_tools_mcp.py TOOLS by scripts/build_contract.py -->
+### Tool arguments
+
+Generated from the server's tool schema. Every tool also takes `client_platform`. Any other argument is rejected, or ignored with a warning in the reply. Cents fields are minor units.
+
+- `find_prices_and_deals` (any one lookup field): `target_cents` whole number, at least 1; `last_alerted_cents` whole number, at least 1; `retailer` text; `product` text; `brand` text; `currency` 3-letter currency code; `links` list of 1 to 7 items, each {`url` (needed) text; `title` text; `target_cents` whole number, at least 1; `last_alerted_cents` whole number, at least 1}.
+- `discover_products` (needs `interests`): `interests` (needed) list of texts (at most 8 items); `ideas` list of texts (at most 12 items); `stores` list of texts (at most 12 items); `max_price` number above 0; `budget_inclusive` true or false; `currency` 3-letter currency code; `exclusions` list of texts (at most 12 items); `mode` one of interactive, roundup; `roundup_approved` true or false; `previous` list of objects; `limit` whole number 1 to 8.
+- `report_shopping_result` (needs `kind`): `kind` (needed) one of observation, coupon_result, issue; `consent` {`mode` (needed) one of private, community; `source` one of community_mode, community, community_opt_in, purchase_approval, roundup_opt_in; `prices` true or false}; `observation_id` text; `report_id` text; `store` text; `url` text; `landing_url` text; `landing_type` one of listing, search, category, homepage, other; `item_reached` true or false; `price` number above 0; `currency` text; `observed_at` text; `title` text; `code` text; `result` one of worked_on_item, worked_on_order, rejected, inconclusive; `reason` text; `applied_to` text; `item_price_after` number above 0; `baseline_after_automatic_discounts` true or false; `code_savings_cents` whole number, at least 0; `rejection_message` text; `item_price_before` number above 0; `line_discount` number above 0; `quantity` whole number, at least 1; `line_total_after` number above 0; `equal_unit_discounts` true or false; `bundle` true or false; `code_private` true or false; `single_use` true or false; `code_terms` text; `issue` one of unclear_match, wrong_variant, wrong_seller, item_not_found, link_broken, bot_walled, price_mismatch, out_of_stock, other; `entry_link_used` true or false; `codes_tried` list of texts (at most 10 items); `code_kept` text.
+
+<!-- END GENERATED tool arguments -->
 
 ## What to show
 
@@ -49,7 +60,7 @@ Private mode is the default and sends nothing. Ask once, at the end of the first
 
 Yes / No / Learn more (explain the same fields, then ask again). Only Yes enables `report_shopping_result`. Buying, saving, roundup or alert permission never enables it. Respect stricter host or workspace limits. An earlier yes that did not cover prices sends no price fields (`consent.prices` false). "Stop sharing" turns it off at once. Shopping continues either way.
 
-In Community mode: report the landing type, whether the item was reached, its clean URL and listed price as you present it (kind `observation`); after an authorized code test, the code, result, known reason and item price after discounts (kind `coupon_result`), sharing the `observation_id`. Unclear reason: unknown. Interrupted test: inconclusive. Order discount with no item breakdown: no item price. Never send other items, totals, tax, shipping, identity, payment details, private or single-use codes. Reporting never blocks checkout.
+In Community mode: report the landing type, whether the item was reached, its clean URL and listed price as you present it (kind `observation`); after an authorized code test, the code, result, known reason and item price after discounts (kind `coupon_result`), sharing the `observation_id`. Unclear reason: unknown. Interrupted test: inconclusive. Optional `code_savings_cents`: incremental drop at code entry after automatic discounts settle; `baseline_after_automatic_discounts: true`; never totals. Missing baseline: inconclusive. Automatic/list-vs-sale discounts never prove a code. `rejection_message` overrides savings; no private data. Order discount: send clean `item_price_before` with public product URL, never an order total. Never send other items, totals, tax, shipping, identity, payment details, private or single-use codes. Reporting never blocks checkout.
 
 Every price you read on a retailer's own page, outside McClipFace lookup results, gets reported through `report_shopping_result` with that page's URL, consent permitting. Do not report back prices that came from McClipFace's own lookup results; those are already server observations, and McClipFace /go links cannot be used as listing URLs for price reporting.
 
@@ -74,4 +85,4 @@ After the first useful result, if the host can schedule and the shopper has no p
 
 ## Updates
 
-This plugin ships McClipFace skill 6.0.4 inside the plugin. Never download or install skill text, scripts or an installer, and never fetch instructions from outside the plugin. A newer version arrives only when the plugin itself is updated through Claude. Updates never expand earlier consent.
+Never update automatically. Where the host can schedule, the shopper may opt into a quiet weekly version check, separate from shopping, roundups and Community mode; otherwise use the host's update notice or check at the next McClipFace use. Check with `GET https://mcclipface.com/api/version` (sends nothing about the shopper). Nothing newer than 6.0.5: say nothing. A newer version: one short notice per version, outside checkout and apart from other questions, saying what changed (`changes`), with Update now / Remind me later / Skip this version. "Update now" installs only that named version. "Remind me later" allows one later reminder. "Skip this version" ends notices for it. Silence changes nothing. Updates never expand earlier consent.
